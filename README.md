@@ -1,73 +1,53 @@
-# React + TypeScript + Vite
+# PromptStudio
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A Chrome extension that lets you save, organize and reuse your prompts directly inside **ChatGPT**, **Claude** and **Gemini**.
 
-Currently, two official plugins are available:
+Built with **React**, **TypeScript** and **Zustand**, on top of an ASP.NET Core backend: [PromptStudio-API](https://github.com/yasinserhatpeker/PromptStudio-API).
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## Features
 
-## React Compiler
+- **Works where you chat:** a content script adds PromptStudio to chatgpt.com, claude.ai and gemini.google.com.
+- **Save prompts in one click:** bookmark a prompt and file it under a category or collection.
+- **Collections and categories:** organize prompts into your own collections and built-in categories.
+- **Dashboard:** search, filter and manage everything you saved.
+- **Account sync:** sign in with your PromptStudio account; prompts are stored by the API, not only in the browser.
+- **Secure sessions:** JWT access and refresh tokens kept in `chrome.storage`, with the auth state managed in a Zustand store.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Tech Stack
 
-## Expanding the ESLint configuration
+| Area | Technologies |
+|---|---|
+| UI | React, TypeScript, Tailwind CSS, lucide-react |
+| State | Zustand |
+| HTTP | Axios, jwt-decode |
+| Build | Vite |
+| Platform | Chrome Extension, Manifest V3 |
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## Project Structure
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```
+src/
+├── content/      # Content script injected into ChatGPT, Claude and Gemini
+├── components/   # Login, Dashboard, BookmarkModal, CreateCollectionModal
+├── services/     # API clients for auth, users, prompts and collections
+├── store/        # Zustand auth store
+├── constants/    # Category definitions
+└── types/        # Shared API types
+public/
+└── manifest.json # Chrome extension manifest (MV3)
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## Getting Started
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+**Requirements:** Node.js, Google Chrome, and a running [PromptStudio-API](https://github.com/yasinserhatpeker/PromptStudio-API) (default: `http://localhost:5119`)
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+1. Install the dependencies and build the extension:
+
+   ```bash
+   npm install
+   npm run build
+   ```
+
+2. Open `chrome://extensions`, turn on **Developer mode** and click **Load unpacked**.
+3. Select the `dist` folder.
+4. Open ChatGPT, Claude or Gemini and sign in to PromptStudio.
